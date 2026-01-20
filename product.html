@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Hand-Poured Artisan Watercolor Set | The Local Palette</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts: Inter and Lora -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e63b19",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211411",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Lora", "serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-[#1b100e] dark:text-[#fcf9f8] transition-colors duration-300">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 glass border-b border-[#e7d4d0] dark:border-[#3d2a27] px-4 md:px-20 py-4">
+        <div class="max-w-[1400px] mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-12">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="text-primary size-6 group-hover:rotate-12 transition-transform">
+                        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-[#1b100e] dark:text-[#fcf9f8] text-xl font-bold tracking-tight serif-header">The
+                        Local Palette</h2>
+                </a>
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a class="text-sm font-semibold hover:text-primary transition-colors" href="shop.html">Shop</a>
+                    <a class="text-sm font-semibold hover:text-primary transition-colors"
+                        href="workshops.html">Workshops</a>
+                    <a class="text-sm font-semibold hover:text-primary transition-colors" href="visit.html">Visit Us</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <div
+                    class="hidden md:flex items-center bg-[#f3e9e7]/50 dark:bg-[#2d1e1b]/50 rounded-lg px-3 h-10 w-48 lg:w-64 border border-transparent focus-within:border-primary transition-all">
+                    <span class="material-symbols-outlined text-[#975a4e] text-[20px]">search</span>
+                    <input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-[#975a4e]"
+                        placeholder="Search tools..." type="text" />
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="dark-mode-toggle"
+                        class="p-2 hover:bg-primary/10 rounded-lg transition-colors text-[#975a4e] dark:text-[#b08e88]">
+                        <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+                    </button>
+                    <button id="cart-btn"
+                        class="p-2 hover:bg-primary/10 rounded-lg transition-colors relative text-[#975a4e] dark:text-[#b08e88]">
+                        <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full"></span>
+                    </button>
+                    <button id="mobile-menu-btn"
+                        class="lg:hidden p-2 hover:bg-primary/10 rounded-lg transition-colors text-[#975a4e] dark:text-[#b08e88]">
+                        <span class="material-symbols-outlined text-[20px]">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] translate-x-full transition-transform duration-300 lg:hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="close-menu-btn"></div>
+        <div
+            class="absolute right-0 top-0 h-full w-4/5 max-w-sm bg-background-light dark:bg-background-dark p-8 shadow-2xl">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-xl font-bold serif-header">Menu</h2>
+                <button class="p-2 hover:bg-primary/10 rounded-full" id="close-menu-btn-icon">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-6 text-lg font-bold">
+                <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+                <a href="shop.html" class="hover:text-primary transition-colors">Shop</a>
+                <a href="workshops.html" class="hover:text-primary transition-colors">Workshops</a>
+                <a href="visit.html" class="hover:text-primary transition-colors">Visit Us</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Cart Sidepanel -->
+    <div id="cart-overlay" class="fixed inset-0 z-[100] bg-black/50 backdrop-blur-sm hidden"></div>
+    <div id="cart-panel"
+        class="fixed right-0 top-0 z-[101] h-full w-full max-w-md bg-background-light dark:bg-background-dark shadow-2xl translate-x-full transition-transform duration-500">
+        <div class="flex flex-col h-full">
+            <div class="p-6 border-b border-[#e7d4d0] dark:border-[#3d2a27] flex justify-between items-center">
+                <h2 class="text-xl font-bold serif-header flex items-center gap-2">
+                    <span class="material-symbols-outlined">shopping_basket</span> Your Palette
+                </h2>
+                <button id="close-cart-btn" class="p-2 hover:bg-primary/10 rounded-full">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- Empty State -->
+                <div class="text-center py-20 flex flex-col items-center gap-4">
+                    <div
+                        class="w-20 h-20 bg-[#f3e9e7] dark:bg-[#2d1e1b] rounded-full flex items-center justify-center text-primary/30">
+                        <span class="material-symbols-outlined text-4xl">ink_highlighter</span>
+                    </div>
+                    <div>
+                        <p class="font-bold text-lg">Your cart is empty</p>
+                        <p class="text-sm text-[#975a4e]">Start adding some inspiration!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 border-t border-[#e7d4d0] dark:border-[#3d2a27] bg-[#fcf9f8] dark:bg-[#1a0f0d]">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="font-bold">Subtotal</span>
+                    <span class="text-2xl font-black text-primary">$0.00</span>
+                </div>
+                <button
+                    class="w-full bg-[#1b100e] dark:bg-[#fcf9f8] text-[#fcf9f8] dark:text-[#1b100e] py-4 rounded-xl font-bold hover:opacity-90 transition-all disabled:opacity-50"
+                    disabled>
+                    Checkout Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-[1400px] mx-auto px-4 md:px-20 py-12">
+        <!-- Breadcrumbs -->
+        <nav class="flex items-center gap-3 mb-12 text-sm font-medium text-[#975a4e]">
+            <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+            <span class="material-symbols-outlined text-xs">chevron_right</span>
+            <a href="shop.html" class="hover:text-primary transition-colors">Art Supplies</a>
+            <span class="material-symbols-outlined text-xs">chevron_right</span>
+            <span class="text-[#1b100e] dark:text-[#fcf9f8] font-bold">Earth & Ember Watercolor</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+            <!-- Product Gallery -->
+            <div class="lg:col-span-7 space-y-8 reveal active">
+                <div
+                    class="aspect-square bg-[#f3e9e7] dark:bg-[#1a0f0d] rounded-[2rem] overflow-hidden border border-[#e7d4d0] dark:border-[#3d2a27] shadow-2xl">
+                    <img id="main-product-image" class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDebFLV7oxZFHCViKUy_k3R3wrz0z3jOYz8Za5hUPtxJqOPD9z0dbukJtOyFd-NM6BXkkmeNlDHdg2HqbB7Lvm4R25bIapoMhemvcrp7qdQJttCqSSQuZ5B6O71iBkmVk8ipOWFoVd5kk83QPXDHF4m8HW-iayyKN0EXHWegWV6wNWliX9azkxB2_5egxF7gsTyA1IB6npgbPvHIHN_gtVHaGkX73gZMx9z2XJbqPnMbUtOCXR6bHIcUup_IFn203uJrAIuYtDDe4E"
+                        alt="Earth & Ember Watercolor Set">
+                </div>
+                <div class="grid grid-cols-4 gap-4">
+                    <button onclick="document.getElementById('main-product-image').src=this.querySelector('img').src"
+                        class="aspect-square rounded-2xl overflow-hidden border-2 border-primary p-1 bg-white dark:bg-[#2d1e1b]">
+                        <img class="w-full h-full object-cover rounded-xl"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTTGPu7t9VgJdqgnMWFzyaA9v0FNF5g0LRWVKG5aAI6t_XZM7NAi6FHeSdNFGAxP9XLkMxB7fI4S0TS8bt-_85ysUXq1-V5tzQRd8AyFAHtN1XnSxL5ZkPBgTDRGxBHmtD1HJnb4DoZGHS9oV673em558p5tJ2kzMEiFY4sp3lYTQPu14jvvlumeoanAm_sleJQKZ96fwrKAplCleQ4YicdafrZzX6rZW50yCi0b_GnSJ5PR1XRo5EIxsB37gfS9TYygOfc5uoWHA"
+                            alt="Thumbnail 1">
+                    </button>
+                    <button onclick="document.getElementById('main-product-image').src=this.querySelector('img').src"
+                        class="aspect-square rounded-2xl overflow-hidden border border-[#e7d4d0] dark:border-[#3d2a27] p-1 bg-white dark:bg-[#2d1e1b] hover:border-primary transition-colors">
+                        <img class="w-full h-full object-cover rounded-xl"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEgyHrnnH9GXRlKx0I_NT7kYA2XK-WLE4iDZY2rKTQF1-VdzLb3nugoc4HmblWW3GMHXwPPgOLEMu06QWW6qMfiX86x9VMCYsFzImIiFsCtY0TdXbRzcn_UOpVkTrHI0ELmMP4Ysdz38rVDjv9FegVE10Qq-EY7QhWtD_dnU5a_qWp03x1kBjN9DZ00wWhnK8dBEvIv0ynFOvrtBs6SpMM--IDFtqGFojRvhCowKxiybPmXsObULLwpQP9Q9-LKNJC9sqGwx3Yzd0"
+                            alt="Thumbnail 2">
+                    </button>
+                </div>
+
+                <!-- Product Narrative -->
+                <div class="pt-16 max-w-2xl reveal">
+                    <h3 class="text-3xl font-bold mb-8 serif-header italic">The Earth & Ember Series</h3>
+                    <div class="space-y-6 text-xl leading-relaxed text-[#975a4e] dark:text-[#b08e88]">
+                        <p>Sourced from the iron-rich soils of the Italian countryside and hand-processed in small
+                            batches, our <span class="text-primary font-bold">Earth & Ember</span> series is a love
+                            letter to the mineral world. Each pan is hand-poured over the course of three weeks to
+                            ensure maximum pigment density.</p>
+                        <p>Unlike mass-produced student grade paints, these professional pigments offer a unique
+                            granulating texture that creates natural movement in washes—perfect for evocative
+                            landscapes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Purchase Controls -->
+            <div class="lg:col-span-5 lg:sticky lg:top-32 h-fit reveal" style="transition-delay: 0.1s;">
+                <div
+                    class="bg-white dark:bg-[#2d1e1b] rounded-[2rem] p-10 border border-[#e7d4d0] dark:border-[#3d2a27] shadow-xl space-y-10">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.2em] px-3 py-1.5 rounded-full">New
+                                Arrival</span>
+                            <div class="flex text-yellow-500">
+                                <span class="material-symbols-outlined text-sm font-fill">star</span>
+                                <span class="material-symbols-outlined text-sm font-fill">star</span>
+                                <span class="material-symbols-outlined text-sm font-fill">star</span>
+                                <span class="material-symbols-outlined text-sm font-fill">star</span>
+                                <span class="material-symbols-outlined text-sm font-fill">star</span>
+                            </div>
+                        </div>
+                        <h1 class="text-4xl md:text-5xl font-bold leading-tight serif-header">Earth & Ember Artisan
+                            Watercolor Set</h1>
+                        <div class="flex items-baseline gap-4">
+                            <span class="text-4xl font-black text-primary">$84.00</span>
+                            <span class="text-sm text-[#975a4e] line-through">$110.00</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-[#f3e9e7] dark:bg-[#1a0f0d] rounded-2xl flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center text-primary shrink-0">
+                            <span class="material-symbols-outlined">verified</span>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[#1b100e] dark:text-[#fcf9f8]">Great for Beginners</p>
+                            <p class="text-sm text-[#975a4e] mt-1">Highly forgiving flow and easy-to-mix primaries make
+                                this the perfect entry into professional-grade paints.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold">Select Quantity</span>
+                            <div class="flex items-center bg-[#f3e9e7] dark:bg-[#1a0f0d] rounded-xl px-2 py-1">
+                                <button class="p-2 hover:text-primary transition-colors"><span
+                                        class="material-symbols-outlined text-sm">remove</span></button>
+                                <span class="px-6 font-black">1</span>
+                                <button class="p-2 hover:text-primary transition-colors"><span
+                                        class="material-symbols-outlined text-sm">add</span></button>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full bg-[#1b100e] dark:bg-primary text-white py-6 rounded-2xl font-bold text-lg hover:scale-[1.02] transition-all shadow-xl flex items-center justify-center gap-3 btn-hover-shine">
+                            <span class="material-symbols-outlined">shopping_basket</span> Add to Your Palette
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center p-4 rounded-2xl border border-[#e7d4d0] dark:border-[#3d2a27]">
+                            <span class="material-symbols-outlined text-[#975a4e] mb-2">local_shipping</span>
+                            <p class="text-[10px] font-black uppercase text-[#975a4e]">Free Shipping</p>
+                            <p class="text-xs font-bold mt-1">Orders over $100</p>
+                        </div>
+                        <div class="text-center p-4 rounded-2xl border border-[#e7d4d0] dark:border-[#3d2a27]">
+                            <span class="material-symbols-outlined text-[#975a4e] mb-2">history</span>
+                            <p class="text-[10px] font-black uppercase text-[#975a4e]">30 Day Returns</p>
+                            <p class="text-xs font-bold mt-1">Hassle free policy</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Specs -->
+        <section class="mt-32 reveal">
+            <h3 class="text-2xl font-black uppercase tracking-[0.2em] text-[#975a4e] mb-12">Fine Details</h3>
+            <div
+                class="grid grid-cols-2 md:grid-cols-4 gap-12 bg-white dark:bg-[#2d1e1b] p-12 rounded-[2rem] border border-[#e7d4d0] dark:border-[#3d2a27]">
+                <div class="space-y-2">
+                    <p class="text-xs font-black uppercase text-[#975a4e] tracking-widest">Pigment</p>
+                    <p class="text-xl font-bold serif-header">PR101, PBk11</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-xs font-black uppercase text-[#975a4e] tracking-widest">Lightfastness</p>
+                    <p class="text-xl font-bold serif-header flex items-center gap-2">
+                        I (Excellent) <span class="material-symbols-outlined text-green-500">check_circle</span>
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-xs font-black uppercase text-[#975a4e] tracking-widest">Transparency</p>
+                    <p class="text-xl font-bold serif-header">Semi-Opaque</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-xs font-black uppercase text-[#975a4e] tracking-widest">Staining</p>
+                    <p class="text-xl font-bold serif-header">Low Staining</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommended Products -->
+        <section class="mt-40 mb-20 reveal">
+            <div class="flex items-end justify-between mb-16">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold serif-header italic">The Perfect Pairing</h2>
+                    <p class="text-xl text-[#975a4e] mt-4">Professional tools designed to work with artisan pigments.
+                    </p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div
+                    class="group flex flex-col bg-white dark:bg-[#2d1e1b] rounded-3xl overflow-hidden border border-[#e7d4d0] dark:border-[#3d2a27] hover:border-primary/30 transition-all hover:shadow-2xl">
+                    <div class="relative aspect-[4/5] bg-[#f3e9e7] dark:bg-[#1a0f0d] overflow-hidden">
+                        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcLgK5QqRygoaQG_Cvu_QmINfeYJYV_JrvdWm8MWTE2J9WQyDZrVhQpWDNLnhNwviZfW_p7utFsLiBcZev_EVVyJ-asWhdqsRGG2jFDX0UF8bQeMAGH5ftSvTNeSQWn9DwE3CxMmpu1Z4MJAz0nsyzllaXxq4nMa50knYy9GykdNAjASRvVz5kdrvQ_7goC6PZ3owj-znUiTN0-CbKcsWX57sWKN2VZreyPeE4yZYYJA-1NFd5Qq9xsPqE6tK4A_f2sSUMRzTxyNY"
+                            alt="Brush">
+                        <button
+                            class="absolute bottom-4 right-4 bg-white/90 dark:bg-black/80 backdrop-blur p-3 rounded-full text-[#1b100e] dark:text-white hover:text-primary transition-all shadow-lg scale-0 group-hover:scale-100">
+                            <span class="material-symbols-outlined text-[20px]">add</span>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-[10px] font-black uppercase text-primary tracking-[0.2em] mb-2">Brushes</p>
+                        <h4 class="font-bold text-lg serif-header">Series 7 Kolinsky Sable</h4>
+                        <p class="text-primary font-black mt-2">$42.00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1b100e] text-white py-32 mt-20">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-20 text-center md:text-left">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-20 border-b border-white/10 pb-20 mb-20">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-8 justify-center md:justify-start">
+                        <div class="text-primary size-6">
+                            <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold serif-header">The Local Palette</h2>
+                    </div>
+                    <p class="text-white/60 text-lg leading-loose">
+                        Your neighborhood hub for creative excellence. Providing artists with premium tools and
+                        community connections since 2012.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-xl mb-8">Shop</h4>
+                    <ul class="space-y-4 text-white/50 text-lg">
+                        <li><a class="hover:text-primary transition-colors" href="shop.html">New Arrivals</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="shop.html">Paint & Inks</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="shop.html">Brushes</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="shop.html">Canvases</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-xl mb-8">Community</h4>
+                    <ul class="space-y-4 text-white/50 text-lg">
+                        <li><a class="hover:text-primary transition-colors" href="workshops.html">Workshops</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Local Artists</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Exhibitions</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="visit.html">Visit Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-xl mb-8">Newsletter</h4>
+                    <p class="text-white/50 mb-6">Stay updated with our latest workshops and arrivals.</p>
+                    <div class="flex flex-col gap-3">
+                        <input type="email" placeholder="email@example.com"
+                            class="bg-white/5 border-none rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary text-white">
+                        <button
+                            class="bg-primary py-3 rounded-xl font-bold hover:brightness-110 transition-all">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm text-white/30 gap-6">
+                <p>© 2024 The Local Palette. Handcrafted for Artists.</p>
+                <div class="flex gap-10">
+                    <a class="hover:text-white transition-colors" href="#">Privacy</a>
+                    <a class="hover:text-white transition-colors" href="#">Terms</a>
+                    <a class="hover:text-white transition-colors" href="#">Instagram</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>The Local Palette | Premium Art Supplies & Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts: Inter and Lora -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e63b19",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#211411",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Lora", "serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#1b100e] dark:text-[#fcf9f8] transition-colors duration-300">
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 glass border-b border-[#e7d4d0] dark:border-[#3d2a27] px-4 md:px-20 py-4">
+        <div class="max-w-[1400px] mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-12">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="text-primary size-6 group-hover:rotate-12 transition-transform">
+                        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-[#1b100e] dark:text-[#fcf9f8] text-xl font-bold tracking-tight serif-header">The Local Palette</h2>
+                </a>
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a class="text-sm font-semibold hover:text-primary transition-colors" href="shop.html">Shop</a>
+                    <a class="text-sm font-semibold hover:text-primary transition-colors" href="workshops.html">Workshops</a>
+                    <a class="text-sm font-semibold hover:text-primary transition-colors" href="visit.html">Visit Us</a>
+                </a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center bg-[#f3e9e7]/50 dark:bg-[#2d1e1b]/50 rounded-lg px-3 h-10 w-48 lg:w-64 border border-transparent focus-within:border-primary transition-all">
+                    <span class="material-symbols-outlined text-[#975a4e] text-[20px]">search</span>
+                    <input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-[#975a4e]" placeholder="Search tools..." type="text"/>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="dark-mode-toggle" class="p-2 hover:bg-primary/10 rounded-lg transition-colors text-[#975a4e] dark:text-[#b08e88]">
+                        <span class="material-symbols-outlined text-[20px]">dark_mode</span>
+                    </button>
+                    <button id="cart-btn" class="p-2 hover:bg-primary/10 rounded-lg transition-colors relative text-[#975a4e] dark:text-[#b08e88]">
+                        <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full"></span>
+                    </button>
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 hover:bg-primary/10 rounded-lg transition-colors text-[#975a4e] dark:text-[#b08e88]">
+                        <span class="material-symbols-outlined text-[20px]">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[100] translate-x-full transition-transform duration-300 lg:hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" id="close-menu-btn"></div>
+        <div class="absolute right-0 top-0 h-full w-4/5 max-w-sm bg-background-light dark:bg-background-dark p-8 shadow-2xl">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-xl font-bold serif-header">Menu</h2>
+                <button class="p-2 hover:bg-primary/10 rounded-full" id="close-menu-btn-icon">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-6 text-lg font-bold">
+                <a href="index.html" class="hover:text-primary transition-colors">Home</a>
+                <a href="shop.html" class="hover:text-primary transition-colors">Shop</a>
+                <a href="workshops.html" class="hover:text-primary transition-colors">Workshops</a>
+                <a href="visit.html" class="hover:text-primary transition-colors">Visit Us</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Cart Sidepanel -->
+    <div id="cart-overlay" class="fixed inset-0 z-[100] bg-black/50 backdrop-blur-sm hidden"></div>
+    <div id="cart-panel" class="fixed right-0 top-0 z-[101] h-full w-full max-w-md bg-background-light dark:bg-background-dark shadow-2xl translate-x-full transition-transform duration-500">
+        <div class="flex flex-col h-full">
+            <div class="p-6 border-b border-[#e7d4d0] dark:border-[#3d2a27] flex justify-between items-center">
+                <h2 class="text-xl font-bold serif-header flex items-center gap-2">
+                    <span class="material-symbols-outlined">shopping_basket</span> Your Palette
+                </h2>
+                <button id="close-cart-btn" class="p-2 hover:bg-primary/10 rounded-full">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- Empty State -->
+                <div class="text-center py-20 flex flex-col items-center gap-4">
+                    <div class="w-20 h-20 bg-[#f3e9e7] dark:bg-[#2d1e1b] rounded-full flex items-center justify-center text-primary/30">
+                        <span class="material-symbols-outlined text-4xl">ink_highlighter</span>
+                    </div>
+                    <div>
+                        <p class="font-bold text-lg">Your cart is empty</p>
+                        <p class="text-sm text-[#975a4e]">Start adding some inspiration!</p>
+                    </div>
+                    <a href="shop.html" class="bg-primary text-white px-8 py-3 rounded-lg font-bold hover:brightness-110 transition-all mt-4">
+                        Browse Shop
+                    </a>
+                </div>
+            </div>
+            <div class="p-6 border-t border-[#e7d4d0] dark:border-[#3d2a27] bg-[#fcf9f8] dark:bg-[#1a0f0d]">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="font-bold">Subtotal</span>
+                    <span class="text-2xl font-black text-primary">$0.00</span>
+                </div>
+                <button class="w-full bg-[#1b100e] dark:bg-[#fcf9f8] text-[#fcf9f8] dark:text-[#1b100e] py-4 rounded-xl font-bold hover:opacity-90 transition-all disabled:opacity-50" disabled>
+                    Checkout Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <main>
+        <div class="max-w-[1400px] mx-auto py-8 px-4 md:px-20">
+            <div class="relative rounded-2xl overflow-hidden min-h-[600px] flex items-center px-8 md:px-20 bg-cover bg-center shadow-2xl reveal active" style='background-image: linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDY4AzpLCppaRrprxB1YIHwxMlzfRrFTNr04wD1l_91zzGwDhhvuL30w0BN_fQ3aR4vfFacjAPYqouWQavLYGq7r0YvY97VOTz8BexHUr8-hrh4LZ3B7F3FDEbsIuQLHQXHBFdGnixKef02Qrc0JkhCLttw3GLF1l0KxQKX0Q-pDp7ThQRzPOk_ivmzUkOQfcH05i0UvVaoYk6-J2aRLMEFIry5-EEq_GJdvDBHtnuG1ft1xkP07qN8KMSmo_2Fmlf9nTYLTY_8gCQ"); transition-delay: 0.1s;'>
+                <div class="max-w-2xl text-white">
+                    <h1 class="text-5xl md:text-8xl font-bold leading-tight serif-header mb-8 drop-shadow-lg">
+                        Your Creative Journey, Locally Inspired.
+                    </h1>
+                    <p class="text-lg md:text-2xl font-normal mb-10 opacity-90 max-w-lg leading-relaxed">
+                        Hand-picked supplies for the discerning artist. Discover quality that transforms your vision into reality.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="shop.html" class="bg-primary hover:bg-primary/90 text-white px-10 py-5 rounded-xl text-lg font-bold transition-all hover:-translate-y-1 active:scale-95 shadow-xl btn-hover-shine">
+                            Explore Shop
+                        </a>
+                        <a href="visit.html" class="glass text-white px-10 py-5 rounded-xl text-lg font-bold transition-all hover:bg-white/20">
+                            Visit Studio
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Value Pillars -->
+        <section class="max-w-[1400px] mx-auto py-24 px-4 md:px-20 reveal">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="group flex flex-col gap-6 p-10 rounded-2xl border border-[#e7d4d0] dark:border-[#3d2a27] bg-white dark:bg-[#2d1e1b] transition-all hover:border-primary/50 hover:shadow-2xl">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-4xl">palette</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-3 serif-header">Curated Supplies</h3>
+                        <p class="text-[#975a4e] dark:text-[#b08e88] leading-relaxed text-lg">High-quality tools sourced from the finest makers specifically for master-level results.</p>
+                    </div>
+                </div>
+                <div class="group flex flex-col gap-6 p-10 rounded-2xl border border-[#e7d4d0] dark:border-[#3d2a27] bg-white dark:bg-[#2d1e1b] transition-all hover:border-primary/50 hover:shadow-2xl">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-4xl">brush</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-3 serif-header">Local Artists</h3>
+                        <p class="text-[#975a4e] dark:text-[#b08e88] leading-relaxed text-lg">Proudly showcasing local talent, bridging the gap between artist and collector.</p>
+                    </div>
+                </div>
+                <div class="group flex flex-col gap-6 p-10 rounded-2xl border border-[#e7d4d0] dark:border-[#3d2a27] bg-white dark:bg-[#2d1e1b] transition-all hover:border-primary/50 hover:shadow-2xl">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-4xl">school</span>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-3 serif-header">Expert Workshops</h3>
+                        <p class="text-[#975a4e] dark:text-[#b08e88] leading-relaxed text-lg">Level up your technical skills with hands-on sessions led by professionals.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New Arrivals -->
+        <section class="bg-white/50 dark:bg-black/20 py-32 reveal">
+            <div class="max-w-[1400px] mx-auto px-4 md:px-20">
+                <div class="flex justify-between items-end mb-16">
+                    <div>
+                        <h2 class="text-5xl font-bold serif-header mb-4 italic">New Arrivals</h2>
+                        <p class="text-[#975a4e] text-lg">The latest additions to our curated inventory.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <button class="w-12 h-12 border border-[#e7d4d0] dark:border-[#3d2a27] rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all text-[#975a4e]">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </button>
+                        <button class="w-12 h-12 border border-[#e7d4d0] dark:border-[#3d2a27] rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all text-[#975a4e]">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex overflow-x-auto gap-8 pb-8 no-scrollbar">
+                    <!-- Product 1 -->
+                    <div class="min-w-[320px] product-card-hover group cursor-pointer bg-white dark:bg-[#2d1e1b] p-4 rounded-2xl border border-transparent hover:border-primary/20 shadow-sm hover:shadow-2xl">
+                        <div class="aspect-[4/5] rounded-xl bg-[#f3e9e7] dark:bg-[#1a0f0d] mb-6 overflow-hidden relative">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCGs1VOBwFuhpp_lupsHBK12q4Qw6_4FbSAWsPI5z5hyYx6d6hlA0KVjO1nnzWs4Ky9BKPQpyAAH1Mq4q50w6CLGVo8FYW4D118M1THMwhSxwSr5_m9cFRtMq_TxZT54nG_-clvg5SBUG5rElDrYmun0xv4yx6SK06RfEnmNHMFFMaSNQQzMzdREJHZwjovNAzAMHWeCjH2Tx628c0krwf45_dkrdLtyP30G7TuOJV5b57y0wG0TwdXqhWwanpd0AR_S56waxgt8Z4");'></div>
+                            <div class="absolute top-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
+                                <button class="bg-white dark:bg-black p-3 rounded-full shadow-xl hover:text-primary">
+                                    <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                </button>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-xl mb-1 serif-header">Hand-stretched Canvas</h4>
+                        <p class="text-primary font-black text-2xl mt-1">$45.00</p>
+                    </div>
+                    <!-- Product 2 -->
+                    <div class="min-w-[320px] product-card-hover group cursor-pointer bg-white dark:bg-[#2d1e1b] p-4 rounded-2xl border border-transparent hover:border-primary/20 shadow-sm hover:shadow-2xl">
+                        <div class="aspect-[4/5] rounded-xl bg-[#f3e9e7] dark:bg-[#1a0f0d] mb-6 overflow-hidden relative">
+                            <div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAVIaEY5cc-_upsRQk_uiJA8z5VPnoGJvl9--tw60yuG3y3KI1BgVOMYDeHHvebiFuP9lBrEAM7QJVfb_2oq8Stpp6AZVm77T6q5RQIOf2PRLyND7_EWDRFHoEfOqwTIVyCmmXh_OsLqn7sM7-sTsSyFJqTI0-jVC2VYHy3iqqCIh9TfWTuR6DeNxHSR6DpSP2ocVZGq80Y9eojxi6kiFpONVFIMPFKzGTOm3plbKjURyZXjvn0eqgtN019lnX-4MIjCtLKvdHU8j8");'></div>
+                            <div class="absolute top-4 right-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all">
+                                <button class="bg-white dark:bg-black p-3 rounded-full shadow-xl hover:text-primary">
+                                    <span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+                                </button>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-xl mb-1 serif-header">Professional Watercolors</h4>
+                        <p class="text-primary font-black text-2xl mt-1">$82.00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workshops -->
+        <section class="max-w-[1400px] mx-auto py-32 px-4 md:px-20 reveal">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold serif-header mb-6">Join a Workshop</h2>
+                <p class="text-[#975a4e] text-xl max-w-2xl mx-auto">Master new techniques in our intimate studio sessions led by accomplished local artists.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="flex flex-col md:flex-row gap-8 bg-[#f3e9e7] dark:bg-[#2d1e1b] rounded-3xl p-8 group transition-all hover:scale-[1.02] shadow-sm hover:shadow-xl">
+                    <div class="w-full md:w-56 h-56 rounded-2xl overflow-hidden shrink-0">
+                        <div class="w-full h-full bg-cover bg-center transition-transform group-hover:scale-110" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDUzXn14OHvDJXF2Nk6yeKNCwBZoUcQlsIpvZm92Mkj7XLnFnLJ91ySfIUh-pMboSOI7b0ntwyzfHpZ1XtuH0UcINTkooxDqTVvDFvlsyKwevKL9KAn6iwKRkqpl5f1CqvHlkQq924zMB0A5Aq6JY4NvULrZ1bOOFl3aIrQPBwuQV7RHeXobvE1xrK4rLsBnyEyybzVcTss-OPq-XbWIBY2bDq0TlX92IDjBaEGFIrAM5EQ5Qi5RMyOxqjhkLOYKQMx7W3ff_XRTt0");'></div>
+                    </div>
+                    <div class="flex flex-col justify-between">
+                        <div>
+                            <span class="text-primary text-xs font-black tracking-[0.2em] uppercase">OCTOBER 14 • 10:00 AM</span>
+                            <h3 class="text-3xl font-bold serif-header mt-4 mb-4">Intro to Plein Air</h3>
+                            <p class="text-[#975a4e] text-base leading-relaxed mb-6">Learn the basics of painting in the wild, from managing light to gear setup.</p>
+                        </div>
+                        <a class="w-fit text-[#1b100e] dark:text-[#fcf9f8] font-bold flex items-center gap-3 group/btn hover:text-primary transition-colors" href="workshops.html">
+                            Reserve Spot <span class="material-symbols-outlined transition-transform group-hover/btn:translate-x-2">arrow_right_alt</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row gap-8 bg-[#f3e9e7] dark:bg-[#2d1e1b] rounded-3xl p-8 group transition-all hover:scale-[1.02] shadow-sm hover:shadow-xl">
+                    <div class="w-full md:w-56 h-56 rounded-2xl overflow-hidden shrink-0">
+                        <div class="w-full h-full bg-cover bg-center transition-transform group-hover:scale-110" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAqEqAutrZOoE1Zc1nElix-7F1d-LAxmfJbsrpxGM6PDSJdQ4acz2V7wf8Z9MW1E1DV4pPcYHXgqpMIOAxB-WVgs-3jS_E9xpCpz8bC_jnA1xFgJANGFUS1Ov5rK3h6GxiYjJ-9C_GVv1YbUIxgt2Bq4foAgkRx6FGsxEG6f7xsn4bjmH5TlMwv_PFGUfSDTViYY7wjl5kjJnDsv-YrXqgSKEfWnV49SOv0heCk8UX6XWMdViQLOaugGNKdijpKTIDjhY4jO3wXIRw");'></div>
+                    </div>
+                    <div class="flex flex-col justify-between">
+                        <div>
+                            <span class="text-primary text-xs font-black tracking-[0.2em] uppercase">OCTOBER 21 • 1:00 PM</span>
+                            <h3 class="text-3xl font-bold serif-header mt-4 mb-4">Oil Portraiture</h3>
+                            <p class="text-[#975a4e] text-base leading-relaxed mb-6">Focus on color mixing, skin tones, and capturing the human form essence.</p>
+                        </div>
+                        <a class="w-fit text-[#1b100e] dark:text-[#fcf9f8] font-bold flex items-center gap-3 group/btn hover:text-primary transition-colors" href="workshops.html">
+                            Reserve Spot <span class="material-symbols-outlined transition-transform group-hover/btn:translate-x-2">arrow_right_alt</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1b100e] text-white py-32 mt-20">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-20 text-center md:text-left">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-20 border-b border-white/10 pb-20 mb-20">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-8 justify-center md:justify-start">
+                        <div class="text-primary size-6">
+                            <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold serif-header">The Local Palette</h2>
+                    </div>
+                    <p class="text-white/60 text-lg leading-loose">
+                        Your neighborhood hub for creative excellence. Providing artists with premium tools and community connections since 2012.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-xl mb-8">Shop</h4>
+                    <ul class="space-y-4 text-white/50 text-lg">
+                        <li><a class="hover:text-primary transition-colors" href="shop.html">New Arrivals</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="shop.html">Paint & Inks</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="shop.html">Brushes</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="shop.html">Canvases</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-xl mb-8">Community</h4>
+                    <ul class="space-y-4 text-white/50 text-lg">
+                        <li><a class="hover:text-primary transition-colors" href="workshops.html">Workshops</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Local Artists</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Exhibitions</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="visit.html">Visit Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-xl mb-8">Newsletter</h4>
+                    <p class="text-white/50 mb-6">Stay updated with our latest workshops and arrivals.</p>
+                    <div class="flex flex-col gap-3">
+                        <input type="email" placeholder="email@example.com" class="bg-white/5 border-none rounded-xl px-4 py-3 focus:ring-1 focus:ring-primary text-white">
+                        <button class="bg-primary py-3 rounded-xl font-bold hover:brightness-110 transition-all">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm text-white/30 gap-6">
+                <p>© 2024 The Local Palette. Handcrafted for Artists.</p>
+                <div class="flex gap-10">
+                    <a class="hover:text-white transition-colors" href="#">Privacy</a>
+                    <a class="hover:text-white transition-colors" href="#">Terms</a>
+                    <a class="hover:text-white transition-colors" href="#">Instagram</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>
